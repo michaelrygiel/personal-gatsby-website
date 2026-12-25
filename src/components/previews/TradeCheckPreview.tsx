@@ -11,11 +11,20 @@ const VERDICT_STYLES = {
   blue: 'bg-blue-500/25 text-blue-300',
 } as const;
 
+function splitPos(label: string): { main: string; suffix: string | null } {
+  const idx = label.indexOf(' · ');
+  if (idx === -1) return { main: label, suffix: null };
+  return { main: label.slice(0, idx), suffix: label.slice(idx) };
+}
+
 export function TradeCheckPreview() {
   const [format, setFormat] = useState<TradeFormat>('dynasty');
   const [includeAddon, setIncludeAddon] = useState(true);
 
   const result = computeTradeCheck(format, includeAddon);
+  const a1 = splitPos(result.a1Name);
+  const b1 = splitPos(result.b1Name);
+  const addon = splitPos(result.addonLabel);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -58,7 +67,7 @@ export function TradeCheckPreview() {
         </div>
 
         <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-          <div className="flex flex-col gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.04] p-2 sm:p-2.5">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.04] p-2 sm:p-2.5">
             <div className="flex items-center justify-between text-[11.5px] text-slate-300 sm:text-xs">
               <span>Side A</span>
               <span className="font-mono font-semibold tabular-nums text-white">
@@ -66,9 +75,12 @@ export function TradeCheckPreview() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-slate-200 sm:text-xs">
-              <span className="whitespace-nowrap font-medium">{result.a1Name}</span>
-              <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-blue-300 sm:text-xs">
+            <div className="flex items-center justify-between gap-1 text-[11px] text-slate-200 sm:text-xs">
+              <span className="whitespace-nowrap font-medium">
+                {a1.main}
+                {a1.suffix && <span className="hidden min-[420px]:inline">{a1.suffix}</span>}
+              </span>
+              <span className="shrink-0 font-mono text-[11px] tabular-nums text-blue-300 sm:text-xs">
                 {result.valA1.toLocaleString('en-US')}
               </span>
             </div>
@@ -78,7 +90,7 @@ export function TradeCheckPreview() {
               aria-pressed={includeAddon}
               onClick={() => setIncludeAddon((prev) => !prev)}
               className={cn(
-                'flex min-h-[30px] w-full cursor-pointer items-center justify-between gap-1 rounded-[7px] border border-dashed px-1.5 py-1 text-[10.5px] font-medium transition-colors sm:px-2 sm:text-xs',
+                'flex min-h-[30px] w-full cursor-pointer items-center justify-between gap-0.5 rounded-[7px] border border-dashed px-1.5 py-1 text-[10px] font-medium transition-colors min-[385px]:text-[11px] sm:gap-1 sm:px-2 sm:text-xs',
                 includeAddon
                   ? 'border-blue-400/50 bg-blue-600/20 text-blue-100 hover:bg-blue-600/30'
                   : 'border-white/20 bg-white/[0.03] text-slate-300 hover:border-white/35',
@@ -90,15 +102,18 @@ export function TradeCheckPreview() {
                 ) : (
                   <Plus className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" aria-hidden="true" />
                 )}
-                <span>{result.addonLabel}</span>
+                <span>
+                  {addon.main}
+                  {addon.suffix && <span className="hidden min-[420px]:inline">{addon.suffix}</span>}
+                </span>
               </span>
-              <span className="shrink-0 font-mono text-[10px] tabular-nums sm:text-[11px]">
+              <span className="shrink-0 font-mono text-[9.5px] tabular-nums min-[385px]:text-[10.5px] sm:text-[11px]">
                 +{result.addonVal.toLocaleString('en-US')}
               </span>
             </button>
           </div>
 
-          <div className="flex flex-col gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.04] p-2 sm:p-2.5">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.04] p-2 sm:p-2.5">
             <div className="flex items-center justify-between text-[11.5px] text-slate-300 sm:text-xs">
               <span>Side B</span>
               <span className="font-mono font-semibold tabular-nums text-white">
@@ -106,16 +121,19 @@ export function TradeCheckPreview() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-1 text-[10.5px] text-slate-200 sm:text-xs">
-              <span className="whitespace-nowrap font-medium">{result.b1Name}</span>
-              <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-blue-300 sm:text-xs">
+            <div className="flex items-center justify-between gap-1 text-[11px] text-slate-200 sm:text-xs">
+              <span className="whitespace-nowrap font-medium">
+                {b1.main}
+                {b1.suffix && <span className="hidden min-[420px]:inline">{b1.suffix}</span>}
+              </span>
+              <span className="shrink-0 font-mono text-[11px] tabular-nums text-blue-300 sm:text-xs">
                 {result.valB1.toLocaleString('en-US')}
               </span>
             </div>
 
-            <div className="flex min-h-[30px] items-center justify-between gap-1 text-[10.5px] text-slate-300/80 sm:text-xs">
+            <div className="flex min-h-[30px] items-center justify-between gap-1 text-[11px] text-slate-300/80 sm:text-xs">
               <span className="whitespace-nowrap">Read-only</span>
-              <span className="shrink-0 font-mono text-[10.5px] text-blue-300/80 sm:text-xs">
+              <span className="shrink-0 font-mono text-[11px] text-blue-300/80 sm:text-xs">
                 Sleeper
               </span>
             </div>

@@ -30,7 +30,7 @@ export function RlgdlePreview() {
           <button
             type="button"
             onClick={handleRoll}
-            className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[9px] bg-[var(--accent)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.97]"
+            className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[9px] bg-[var(--accent-solid)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-solid-hover)] active:scale-[0.97]"
           >
             <span>Roll</span>
             <motion.span
@@ -66,7 +66,7 @@ export function RlgdlePreview() {
                 className={cn(
                   'flex aspect-[1/1.08] select-none items-center justify-center rounded-[9px] border font-mono text-[14.5px] font-bold sm:text-base',
                   isMatch
-                    ? 'border-[var(--accent-hover)] bg-[var(--accent)] text-white shadow-[0_3px_0_#1E40AF]'
+                    ? 'border-[var(--accent-solid-hover)] bg-[var(--accent-solid)] text-white shadow-[0_3px_0_#1E40AF]'
                     : 'border-[var(--tile-border)] bg-[var(--tile-bg)] text-[var(--ink)] shadow-[0_3px_0_var(--tile-lip)]',
                 )}
               >

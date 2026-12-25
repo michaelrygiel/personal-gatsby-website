@@ -4,9 +4,9 @@ import { getMapReadout } from '@/lib/widgets';
 import { cn } from '@/lib/cn';
 
 const CELL_X = 29;
-const CELL_Y = 27;
+const CELL_Y = 29;
 const TILE_W = 24;
-const TILE_H = 22;
+const TILE_H = 23;
 const PAD_X = 6;
 const PAD_Y = 4;
 
@@ -65,7 +65,7 @@ export function CovidMapPreview() {
               className={cn(
                 'min-h-[26px] cursor-pointer rounded-[6px] px-2 text-xs font-semibold transition-colors',
                 activeWave === wave.key
-                  ? 'bg-[var(--accent)] text-white'
+                  ? 'bg-[var(--accent-solid)] text-white'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink)]',
               )}
             >
@@ -77,8 +77,8 @@ export function CovidMapPreview() {
 
       <div className="flex w-full items-center justify-center py-0.5">
         <svg
-          className="block h-auto w-full max-w-[288px] overflow-visible"
-          viewBox="0 0 330 226"
+          className="block h-auto w-full max-w-[308px] overflow-visible"
+          viewBox="0 0 330 240"
           role="group"
           aria-label="United States 50-state and DC stylized choropleth grid"
         >

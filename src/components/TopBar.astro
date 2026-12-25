@@ -35,13 +35,14 @@ import { SITE } from '@/data/site';
         aria-label="Switch to dark theme"
         class="ml-0.5 inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink)] sm:px-3 sm:text-[13px]"
       >
-        <span id="theme-icon-moon" class="inline-flex" aria-hidden="true">
+        <span class="theme-icon-moon inline-flex" aria-hidden="true">
           <Moon className="h-3.5 w-3.5" />
         </span>
-        <span id="theme-icon-sun" class="hidden" aria-hidden="true">
+        <span class="theme-icon-sun inline-flex" aria-hidden="true">
           <Sun className="h-3.5 w-3.5" />
         </span>
-        <span id="theme-label">Dark</span>
+        <span class="theme-label-dark">Dark</span>
+        <span class="theme-label-light">Light</span>
       </button>
     </nav>
   </div>
@@ -49,9 +50,6 @@ import { SITE } from '@/data/site';
 
 <script>
   const btn = document.getElementById('theme-toggle');
-  const label = document.getElementById('theme-label');
-  const moonIcon = document.getElementById('theme-icon-moon');
-  const sunIcon = document.getElementById('theme-icon-sun');
   const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -61,12 +59,6 @@ import { SITE } from '@/data/site';
     if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', theme);
     if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#0C0C0E' : '#FAF9F7');
     if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    if (label) label.textContent = isDark ? 'Light' : 'Dark';
-    if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
-    if (sunIcon) {
-      sunIcon.classList.toggle('hidden', !isDark);
-      sunIcon.classList.toggle('inline-flex', isDark);
-    }
   }
 
   const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';

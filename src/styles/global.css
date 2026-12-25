@@ -21,6 +21,8 @@
   --ink-muted: #57534E;
   --accent: #2563EB;
   --accent-hover: #1D4ED8;
+  --accent-solid: #2563EB;
+  --accent-solid-hover: #1D4ED8;
   --accent-soft: rgba(37, 99, 235, 0.09);
   --accent-border: rgba(37, 99, 235, 0.24);
   --accent-ink: #1D4ED8;
@@ -59,6 +61,8 @@ html[data-theme="dark"] {
   --ink-muted: #A1A1AA;
   --accent: #3B82F6;
   --accent-hover: #60A5FA;
+  --accent-solid: #2563EB;
+  --accent-solid-hover: #1D4ED8;
   --accent-soft: rgba(59, 130, 246, 0.16);
   --accent-border: rgba(96, 165, 250, 0.3);
   --accent-ink: #93C5FD;
@@ -131,12 +135,22 @@ body {
   left: 10px;
   z-index: 100;
   border-radius: 10px;
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #FFFFFF;
   padding: 10px 14px;
   font-size: 13.5px;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .theme-icon-moon,
+html[data-theme="dark"] .theme-label-dark {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-sun,
+html[data-theme="light"] .theme-label-light {
+  display: none;
 }
 
 .stage-fcc {
