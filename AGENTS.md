@@ -6,7 +6,7 @@ Guide for Michael and coding agents making future updates to this site.
 
 - **Framework:** Astro 5 (`output: "static"`) + React 19 Islands + Tailwind CSS v4 + Motion + Lucide Icons.
 - **Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`, Worker `michaelrygiel-com`, serving `./dist`).
-- **CI/CD:** `.github/workflows/deploy.yml` runs `typecheck`, `test`, and `build` on every PR and push to `main`, and deploys to Cloudflare Workers on push to `main` (requires GitHub repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
+- **CI/CD:** `.github/workflows/deploy.yml` runs `typecheck`, `test`, `build`, and `wrangler deploy --dry-run` on every PR and push to `main`. Production deploys and PR preview URLs are handled automatically by **Cloudflare Workers Builds** connected to this repository (ensure `NODE_VERSION=22` is set in Workers Builds variables to match `.nvmrc`).
 - **Node version:** Node `>= 20` (pinned to `22` in `.nvmrc`). On Michael's Mac, use Homebrew Node (`/opt/homebrew/bin`) if shell `node` points to nvm v16.
 
 ### Key Files

@@ -27,11 +27,8 @@ All site copy, links, experience, education, tools, and interactive preview data
 - [docs/templates/add-project.md](./docs/templates/add-project.md) — Template for adding or updating a featured build.
 - [docs/templates/update-role.md](./docs/templates/update-role.md) — Template for updating your current role, bio, or experience timeline.
 
-## Deployment (GitHub Actions + Cloudflare Workers)
+## Deployment (GitHub Actions CI + Cloudflare Workers Builds)
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `typecheck`, `test`, and `build`, then deploys `dist/` to Cloudflare Workers via `cloudflare/wrangler-action@v3`.
+- **GitHub Actions (`.github/workflows/deploy.yml`):** Runs `npm run typecheck`, `npm test`, `npm run build`, and `npm run deploy:dry-run` on every PR and push to `main`.
+- **Cloudflare Workers Builds (`michaelrygiel-com`):** Connected directly to this repository for automatic PR preview builds and automatic production deploys on merge to `main` (uses Node `22` per `.nvmrc`).
 
-Configure two repository secrets in GitHub (`Settings → Secrets and variables → Actions`):
-
-- `CLOUDFLARE_API_TOKEN` (Cloudflare API token with **Workers Scripts: Edit** permission)
-- `CLOUDFLARE_ACCOUNT_ID` (`7c865466d079b63598db19016f637614`)
