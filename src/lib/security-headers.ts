@@ -67,7 +67,7 @@ export function buildSecurityHeaders(
   ].join('; ');
 
   const covidOrigins = extractExternalScriptOrigins(covidMapHtml);
-  const covidScriptSrc = ["'self'", "'unsafe-inline'", ...covidOrigins].join(' ');
+  const covidScriptSrc = ["'self'", "'unsafe-inline'", "'unsafe-eval'", ...covidOrigins].join(' ');
   const covidCsp = [
     "default-src 'self'",
     "base-uri 'self'",

@@ -74,11 +74,11 @@ import { SITE } from '@/data/site';
     </a>
   </div>
 
-  <div class="mt-[11px] border-t border-[var(--border-subtle)] pt-[9px] text-[12px] text-[var(--ink-muted)] sm:mt-4 sm:pt-3 sm:text-[12.5px]">
-    <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-medium">
+  <div class="mt-[11px] border-t border-[var(--border-subtle)] pt-[9px] text-[11px] text-[var(--ink-muted)] sm:mt-4 sm:pt-3 sm:text-[12.5px]">
+    <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 font-medium sm:gap-x-1.5">
       {SITE.trustStrip.map((label, idx) => (
         <>
-          {idx > 0 && <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>}
+          {idx > 0 && <span class="text-[var(--ink-muted)]/60" aria-hidden="true">·</span>}
           <span>{label}</span>
         </>
       ))}

@@ -47,9 +47,9 @@ export function RlgdlePreview() {
         <button
           type="button"
           onClick={handleRoll}
-          aria-label={`Rolled letters ${roll.letters.join(' ')}. Activate to roll 7 new letters.`}
           className="my-1 grid w-full cursor-pointer grid-cols-7 gap-1.5 rounded-[10px] p-0.5 text-left"
         >
+          <span className="sr-only">Roll 7 new letters: </span>
           {roll.letters.map((letter, i) => {
             const isMatch = i >= roll.match[0] && i <= roll.match[1];
             return (

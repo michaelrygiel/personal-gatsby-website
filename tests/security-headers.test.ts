@@ -59,9 +59,10 @@ describe('Cloudflare Workers _headers security policy and robots.txt', () => {
     expect(scriptSrc).not.toContain('unsafe-inline');
     expect(scriptSrc).not.toContain('unsafe-eval');
 
-    // Scoped /covid-map/* CSP preserves all required external D3/jQuery hosts
+    // Scoped /covid-map/* CSP preserves all required external D3/jQuery hosts and D3 v5 csvParse eval
     const covidBlock = headersText.split('\n\n').find((b) => b.startsWith('/covid-map/*\n'));
     expect(covidBlock).toBeDefined();
+    expect(covidBlock).toContain("'unsafe-eval'");
     for (const origin of extractExternalScriptOrigins(covidHtml)) {
       expect(covidBlock).toContain(origin);
     }
