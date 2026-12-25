@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #FAF9F7;
+  --bg-glow-warm: rgba(251, 240, 226, 0.78);
+  --bg-glow-cool: rgba(37, 99, 235, 0.045);
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F2EE;
+  --surface-hover: #F8F7F4;
+  --border: #E7E5E4;
+  --border-strong: #D6D3D1;
+  --border-subtle: #F0EEEB;
+  --ink: #141416;
+  --ink-secondary: #44403C;
+  --ink-muted: #57534E;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-border: rgba(37, 99, 235, 0.24);
+  --accent-ink: #1D4ED8;
+  --success: #16A34A;
+  --success-soft: rgba(22, 163, 74, 0.11);
+  --success-ink: #166534;
+  --nav-bg: rgba(250, 249, 247, 0.86);
+  --card-shadow: 0 1px 2px rgba(20, 20, 22, 0.035), 0 10px 26px -14px rgba(20, 20, 22, 0.08);
+  --card-shadow-hover: 0 2px 6px rgba(20, 20, 22, 0.05), 0 18px 36px -16px rgba(20, 20, 22, 0.12);
+  --stage-light-bg: #F5F3EF;
+  --stage-light-border: #E7E5E4;
+  --tile-bg: #FFFFFF;
+  --tile-border: #DDD9D3;
+  --tile-lip: #CFCAC2;
+  --map-0: #EAE6DF;
+  --map-1: #FDE68A;
+  --map-2: #FDBA74;
+  --map-3: #EA580C;
+  --map-4: #B91C1C;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0C0E;
+  --bg-glow-warm: rgba(37, 99, 235, 0.09);
+  --bg-glow-cool: rgba(59, 130, 246, 0.06);
+  --surface: #141417;
+  --surface-subtle: #1C1C21;
+  --surface-hover: #1B1B20;
+  --border: #26262C;
+  --border-strong: #383842;
+  --border-subtle: #202026;
+  --ink: #F5F5F7;
+  --ink-secondary: #C8C8D0;
+  --ink-muted: #A1A1AA;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.3);
+  --accent-ink: #93C5FD;
+  --success: #22C55E;
+  --success-soft: rgba(34, 197, 94, 0.15);
+  --success-ink: #86EFAC;
+  --nav-bg: rgba(12, 12, 14, 0.84);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+  --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 42px -18px rgba(0, 0, 0, 0.82);
+  --stage-light-bg: #18181D;
+  --stage-light-border: #282830;
+  --tile-bg: #222229;
+  --tile-border: #34343F;
+  --tile-lip: #111115;
+  --map-0: #25252D;
+  --map-1: #78350F;
+  --map-2: #B45309;
+  --map-3: #EA580C;
+  --map-4: #EF4444;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(62rem 36rem at 12% -6%, var(--bg-glow-warm), transparent 62%),
+    radial-gradient(54rem 34rem at 90% 4%, var(--bg-glow-cool), transparent 58%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.stage-fcc {
+  background:
+    radial-gradient(18rem 12rem at 92% 0%, rgba(37, 99, 235, 0.22), transparent 65%),
+    radial-gradient(14rem 10rem at 8% 100%, rgba(16, 185, 129, 0.14), transparent 65%),
+    #0F1117;
+}
+
+.stage-hlhibs {
+  background:
+    radial-gradient(16rem 10rem at 50% 0%, rgba(37, 99, 235, 0.18), transparent 70%),
+    #111318;
+}
+
+.us-tile {
+  stroke: transparent;
+  stroke-width: 1.5;
+}
+
+.us-tile:hover,
+.us-tile:focus-visible,
+.us-tile.is-selected {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.build-card {
+  box-shadow: var(--card-shadow);
+  transition: border-color 200ms ease, box-shadow 240ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .build-card {
+    transition: transform 240ms var(--ease-out), border-color 200ms ease, box-shadow 240ms var(--ease-out), background-color 220ms var(--ease-out);
+  }
+  .build-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+.surface-card {
+  box-shadow: var(--card-shadow);
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--border);
+}

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TopBar from '@/components/TopBar.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+---
+
+<BaseLayout title="Page Not Found | Michael Rygiel" canonicalPath="/404" noindex={true}>
+  <TopBar />
+  <main id="main" tabindex="-1" class="mx-auto max-w-[1060px] px-3.5 pt-8 pb-16 outline-none sm:px-6 sm:pt-12">
+    <section class="surface-card rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+      <p class="m-0 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[var(--accent-ink)]">
+        404
+      </p>
+      <h1 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-[var(--ink)] sm:text-3xl">
+        Page not found
+      </h1>
+      <p class="mt-2 max-w-[54ch] text-sm text-[var(--ink-secondary)] sm:text-base">
+        The page you requested does not exist. Head back to the main showcase or open the live COVID-19 map archive.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center rounded-[11px] bg-[var(--accent)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          Back to home
+        </a>
+        <a
+          href="/covid-map/"
+          class="inline-flex min-h-[44px] items-center rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-hover)]"
+        >
+          Open US COVID-19 Map
+        </a>
+      </div>
+    </section>
+    <SiteFooter />
+  </main>
+</BaseLayout>

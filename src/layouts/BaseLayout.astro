@@ -1,0 +1,95 @@
+---
+import '@/styles/global.css';
+import { EDUCATION, SITE } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalPath = '/',
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.siteUrl).toString();
+const ogImageUrl = new URL('/og-card.png', SITE.siteUrl).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.siteUrl}/#website`,
+      url: `${SITE.siteUrl}/`,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.siteUrl}/#person`,
+      name: SITE.name,
+      url: `${SITE.siteUrl}/`,
+      image: ogImageUrl,
+      jobTitle: SITE.role,
+      worksFor: {
+        '@type': 'Organization',
+        name: SITE.company,
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: EDUCATION.school,
+      },
+      homeLocation: {
+        '@type': 'Place',
+        name: SITE.location,
+      },
+      sameAs: [SITE.links.linkedin, SITE.links.github],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <script is:inline src="/theme-init.js"></script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FAF9F7" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Michael Rygiel, Forward Deployed Engineer at Google Cloud in New York" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link visually-hidden">Skip to main content</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,87 @@
+---
+import { Picture } from 'astro:assets';
+import { Mail } from 'lucide-react';
+import portrait from '@/assets/personal.jpg';
+import { SITE } from '@/data/site';
+---
+
+<section
+  class="surface-card rounded-[18px] border border-[var(--border)] bg-[var(--surface)] px-[15px] pt-[14px] pb-[12px] sm:rounded-[22px] sm:px-7 sm:pt-7 sm:pb-[22px]"
+>
+  <div class="flex items-center gap-[13px] sm:gap-5">
+    <Picture
+      src={portrait}
+      alt={SITE.name}
+      width={168}
+      height={168}
+      widths={[116, 168]}
+      sizes="(max-width: 640px) 58px, 84px"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      pictureAttributes={{ class: 'shrink-0' }}
+      class="h-[58px] w-[58px] rounded-[15px] border border-[var(--border)] object-cover shadow-xs sm:h-[84px] sm:w-[84px] sm:rounded-[18px]"
+    />
+    <div class="min-w-0">
+      <h1 class="m-0 text-[22px] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-[30px]">
+        {SITE.name}
+      </h1>
+      <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] leading-[1.3] text-[var(--ink-secondary)] sm:mt-1.5 sm:text-[15px]">
+        <span>{SITE.role}</span>
+        <span class="text-[var(--ink-muted)]" aria-hidden="true">·</span>
+        <span class="font-semibold text-[var(--ink)]">{SITE.company}</span>
+        <span class="text-[var(--ink-muted)]" aria-hidden="true">·</span>
+        <span>{SITE.location}</span>
+      </p>
+    </div>
+  </div>
+
+  <p class="mt-2.5 max-w-[66ch] text-[13.5px] leading-[1.42] text-[var(--ink-secondary)] sm:mt-4 sm:text-[15.5px] sm:leading-[1.55]">
+    {SITE.bio}
+  </p>
+
+  <div class="mt-3 grid grid-cols-3 gap-2 sm:mt-[18px] sm:flex sm:flex-wrap sm:gap-2.5">
+    <a
+      href={SITE.links.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--accent)] bg-[var(--accent)] px-2.5 text-[13px] font-semibold text-white shadow-xs transition-colors hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:min-h-[44px] sm:rounded-[11px] sm:px-4 sm:text-[13.5px]"
+    >
+      <svg class="h-[15px] w-[15px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      </svg>
+      <span>LinkedIn</span>
+    </a>
+
+    <a
+      href={SITE.links.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] sm:min-h-[44px] sm:rounded-[11px] sm:px-4 sm:text-[13.5px]"
+    >
+      <svg class="h-[15px] w-[15px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+      </svg>
+      <span>GitHub</span>
+    </a>
+
+    <a
+      href={SITE.links.emailHref}
+      class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] sm:min-h-[44px] sm:rounded-[11px] sm:px-4 sm:text-[13.5px]"
+    >
+      <Mail className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
+      <span>Email</span>
+    </a>
+  </div>
+
+  <div class="mt-[11px] border-t border-[var(--border-subtle)] pt-[9px] text-[12px] text-[var(--ink-muted)] sm:mt-4 sm:pt-3 sm:text-[12.5px]">
+    <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-medium">
+      {SITE.trustStrip.map((label, idx) => (
+        <>
+          {idx > 0 && <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>}
+          <span>{label}</span>
+        </>
+      ))}
+    </div>
+  </div>
+</section>

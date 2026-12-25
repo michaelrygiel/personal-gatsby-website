@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import { EXPERIENCE } from '@/data/site';
+---
+
+<section id="work" class="mt-6 scroll-mt-[58px] sm:mt-10 sm:scroll-mt-[72px]">
+  <div class="mb-2.5 flex items-baseline justify-between gap-3 sm:mb-4">
+    <h2 class="m-0 text-[17px] font-bold tracking-[-0.025em] text-[var(--ink)] sm:text-[19px]">
+      Experience
+    </h2>
+    <span class="font-mono text-[12.5px] font-medium tabular-nums text-[var(--ink-muted)]">
+      2017 – Present
+    </span>
+  </div>
+
+  <div class="surface-card rounded-[18px] border border-[var(--border)] bg-[var(--surface)] px-4 py-[18px] sm:rounded-[20px] sm:px-7 sm:py-6">
+    <div class="timeline-rail relative flex flex-col gap-6 pl-[22px]">
+      {EXPERIENCE.map((item) => (
+        <article class="relative">
+          <span
+            class:list={[
+              'absolute top-1.5 -left-[22px] h-[11px] w-[11px] rounded-full border-2',
+              item.current
+                ? 'border-[var(--accent)] bg-[var(--accent)] shadow-[0_0_0_4px_var(--accent-soft)]'
+                : 'border-[var(--border-strong)] bg-[var(--surface)]',
+            ]}
+            aria-hidden="true"
+          />
+
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h3 class="m-0 text-base font-bold tracking-[-0.015em] text-[var(--ink)]">
+              {item.company}
+            </h3>
+            <span class="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+              {item.period} · {item.location}
+            </span>
+          </div>
+
+          <p class="mt-0.5 text-sm font-semibold text-[var(--ink-secondary)]">{item.role}</p>
+          <p class="mt-1.5 max-w-[72ch] text-sm leading-[1.55] text-[var(--ink-secondary)]">
+            {item.summary}
+          </p>
+
+          {item.links && item.links.length > 0 && (
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {item.links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 text-[12.5px] font-semibold text-[var(--accent-ink)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)]"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

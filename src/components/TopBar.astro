@@ -1,0 +1,90 @@
+---
+import { Moon, Sun } from 'lucide-react';
+import { SITE } from '@/data/site';
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md">
+  <div class="mx-auto flex h-12 max-w-[1060px] items-center justify-between gap-3 px-3.5 sm:h-14 sm:px-6">
+    <a
+      href="/#top"
+      class="inline-flex min-h-[44px] items-center gap-2 text-[14.5px] font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-[15px]"
+    >
+      <span
+        class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)] shadow-[0_0_0_3px_var(--accent-soft)]"
+        aria-hidden="true"
+      />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="flex items-center gap-0.5 sm:gap-1" aria-label="Primary">
+      <a
+        href="/#projects"
+        class="inline-flex min-h-[44px] items-center rounded-[10px] px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] sm:px-3 sm:text-[13.5px]"
+      >
+        Projects
+      </a>
+      <a
+        href="/#work"
+        class="inline-flex min-h-[44px] items-center rounded-[10px] px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] sm:px-3 sm:text-[13.5px]"
+      >
+        Work
+      </a>
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="Switch to dark theme"
+        class="ml-0.5 inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink)] sm:px-3 sm:text-[13px]"
+      >
+        <span id="theme-icon-moon" class="inline-flex" aria-hidden="true">
+          <Moon className="h-3.5 w-3.5" />
+        </span>
+        <span id="theme-icon-sun" class="hidden" aria-hidden="true">
+          <Sun className="h-3.5 w-3.5" />
+        </span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const label = document.getElementById('theme-label');
+  const moonIcon = document.getElementById('theme-icon-moon');
+  const sunIcon = document.getElementById('theme-icon-sun');
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme: 'light' | 'dark') {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', theme);
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#0C0C0E' : '#FAF9F7');
+    if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (label) label.textContent = isDark ? 'Light' : 'Dark';
+    if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+    if (sunIcon) {
+      sunIcon.classList.toggle('hidden', !isDark);
+      sunIcon.classList.toggle('inline-flex', isDark);
+    }
+  }
+
+  const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initial);
+
+  btn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('mr-theme', next);
+    } catch {
+      // Ignore storage failures in restricted browsing contexts.
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'mr-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+      applyTheme(event.newValue);
+    }
+  });
+</script>
