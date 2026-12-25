@@ -51,7 +51,8 @@ describe('Cloudflare Workers _headers security policy and robots.txt', () => {
     expect(globalBlock).toContain("object-src 'none'");
     expect(globalBlock).toContain("base-uri 'none'");
     expect(globalBlock).toContain("frame-ancestors 'none'");
-    expect(globalBlock).toContain("script-src 'self' 'sha256-testHash123='");
+    expect(globalBlock).toContain("script-src 'self' https://static.cloudflareinsights.com 'sha256-testHash123='");
+    expect(globalBlock).toContain("connect-src 'self' https://cloudflareinsights.com");
 
     // Verify main-site script-src never uses unsafe-inline or unsafe-eval
     const cspLine = globalBlock!.split('\n').find((l) => l.includes('Content-Security-Policy:'))!;
@@ -59,10 +60,12 @@ describe('Cloudflare Workers _headers security policy and robots.txt', () => {
     expect(scriptSrc).not.toContain('unsafe-inline');
     expect(scriptSrc).not.toContain('unsafe-eval');
 
-    // Scoped /covid-map/* CSP preserves all required external D3/jQuery hosts and D3 v5 csvParse eval
+    // Scoped /covid-map/* CSP preserves all required external D3/jQuery hosts, D3 v5 eval, and Cloudflare Web Analytics
     const covidBlock = headersText.split('\n\n').find((b) => b.startsWith('/covid-map/*\n'));
     expect(covidBlock).toBeDefined();
     expect(covidBlock).toContain("'unsafe-eval'");
+    expect(covidBlock).toContain('https://static.cloudflareinsights.com');
+    expect(covidBlock).toContain("connect-src 'self' https://cloudflareinsights.com");
     for (const origin of extractExternalScriptOrigins(covidHtml)) {
       expect(covidBlock).toContain(origin);
     }

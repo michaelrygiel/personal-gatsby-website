@@ -53,7 +53,7 @@ export function buildSecurityHeaders(
   covidMapHtml: string,
 ): string {
   const uniqueHashes = [...new Set(inlineScriptHashes)].sort();
-  const mainScriptSrc = ["'self'", ...uniqueHashes].join(' ');
+  const mainScriptSrc = ["'self'", 'https://static.cloudflareinsights.com', ...uniqueHashes].join(' ');
   const mainCsp = [
     "default-src 'self'",
     "base-uri 'none'",
@@ -63,11 +63,18 @@ export function buildSecurityHeaders(
     "img-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",
     `script-src ${mainScriptSrc}`,
+    "connect-src 'self' https://cloudflareinsights.com",
     'upgrade-insecure-requests',
   ].join('; ');
 
   const covidOrigins = extractExternalScriptOrigins(covidMapHtml);
-  const covidScriptSrc = ["'self'", "'unsafe-inline'", "'unsafe-eval'", ...covidOrigins].join(' ');
+  const covidScriptSrc = [
+    "'self'",
+    "'unsafe-inline'",
+    "'unsafe-eval'",
+    'https://static.cloudflareinsights.com',
+    ...covidOrigins,
+  ].join(' ');
   const covidCsp = [
     "default-src 'self'",
     "base-uri 'self'",
@@ -76,7 +83,7 @@ export function buildSecurityHeaders(
     "img-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",
     `script-src ${covidScriptSrc}`,
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     'upgrade-insecure-requests',
   ].join('; ');
 
