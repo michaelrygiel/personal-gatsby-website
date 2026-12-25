@@ -1,54 +1,34 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby minimal starter
-</h1>
+# michaelrygiel.com
 
-## 🚀 Quick start
+Personal site for Michael Rygiel built with **Astro 5**, **React 19 Islands**, **Tailwind CSS v4**, **Motion**, and **Lucide Icons**, deployed as static assets on **Cloudflare Workers** (`michaelrygiel-com`).
 
-1.  **Create a Gatsby site.**
+## Local Development
 
-    Use the Gatsby CLI to create a new site, specifying the minimal starter.
+Requires **Node `>= 20`** (see `.nvmrc`).
 
-    ```shell
-    # create a new Gatsby site using the minimal starter
-    npm init gatsby
-    ```
+```bash
+npm install
+npm run dev
+```
 
-2.  **Start developing.**
+## Verification & Build
 
-    Navigate into your new site’s directory and start it up.
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+## Updating Content
 
-3.  **Open the code and start customizing!**
+All site copy, links, experience, education, tools, and interactive preview datasets live in `src/data/site.ts`. See:
 
-    Your site is now running at http://localhost:8000!
+- [AGENTS.md](./AGENTS.md) — Architecture, privacy boundaries, `WP:AISIGNS` anti-AI writing rules, security headers, and deploy steps.
+- [docs/templates/add-project.md](./docs/templates/add-project.md) — Template for adding or updating a featured build.
+- [docs/templates/update-role.md](./docs/templates/update-role.md) — Template for updating your current role, bio, or experience timeline.
 
-    Edit `src/pages/index.js` to see your site update in real-time!
+## Deployment (GitHub Actions CI + Cloudflare Workers Builds)
 
-4.  **Learn more**
+- **GitHub Actions (`.github/workflows/deploy.yml`):** Runs `npm run typecheck`, `npm test`, `npm run build`, and `npm run deploy:dry-run` on every PR and push to `main`.
+- **Cloudflare Workers Builds (`michaelrygiel-com`):** Connected directly to this repository for automatic PR preview builds and automatic production deploys on merge to `main` (uses Node `22` per `.nvmrc`).
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal)

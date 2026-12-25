@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TopBar from '@/components/TopBar.astro';
+import HeroCard from '@/components/HeroCard.astro';
+import BuildsGrid from '@/components/BuildsGrid.astro';
+import ExperienceTimeline from '@/components/ExperienceTimeline.astro';
+import EducationSkills from '@/components/EducationSkills.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+---
+
+<BaseLayout canonicalPath="/">
+  <div id="top"></div>
+  <TopBar />
+  <main id="main" tabindex="-1" class="mx-auto max-w-[1060px] px-3.5 pt-2.5 pb-14 outline-none sm:px-6 sm:pt-7 sm:pb-[72px]">
+    <HeroCard />
+    <BuildsGrid />
+    <ExperienceTimeline />
+    <EducationSkills />
+    <SiteFooter />
+  </main>
+</BaseLayout>

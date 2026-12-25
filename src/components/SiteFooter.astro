@@ -1,0 +1,36 @@
+---
+import { SITE } from '@/data/site';
+---
+
+<footer class="mt-10 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-[var(--border)] pt-5 text-[12.5px] text-[var(--ink-muted)] sm:mt-11">
+  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <span>{SITE.footerCopyright}</span>
+    <span aria-hidden="true">·</span>
+    <span>{SITE.footerDisclaimer}</span>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <a
+      href={SITE.links.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[40px] items-center font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+    >
+      LinkedIn
+    </a>
+    <a
+      href={SITE.links.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[40px] items-center font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+    >
+      GitHub
+    </a>
+    <a
+      href={SITE.links.emailHref}
+      class="inline-flex min-h-[40px] items-center font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+    >
+      Email
+    </a>
+  </div>
+</footer>
