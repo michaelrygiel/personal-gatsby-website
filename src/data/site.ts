@@ -203,7 +203,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
     period: '2021 – 2026',
     location: 'Boulder, CO',
     summary:
-      'Worked on ChromeOS networking, including public Wi-Fi captive portal reliability, and applied AI projects.',
+      'Worked on ChromeOS network health, including public Wi-Fi captive portal reliability. Later built AI/ML feedback clustering and agent systems to turn user feedback into insights and help tackle engineering backlogs.',
     links: [
       {
         label: 'Google Support Docs',
